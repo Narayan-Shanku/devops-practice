@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-practice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-practice
+  template:
+    metadata:
+      labels:
+        app: devops-practice
+    spec:
+      containers:
+        - name: web
+          image: devops-practice:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_VERSION
+              value: "v1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
